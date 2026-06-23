@@ -1,0 +1,15 @@
+CC=gcc --std=c99
+CFLAGS=-O2
+
+.PHONY: all
+
+all: usefftw_1d usefftw_2d
+
+usefftw_1d: usefftw_1d.c 
+	$(CC) $(CFLAGS) $< -o $@ -lm -lfftw3
+
+usefftw_2d: usefftw_2d.c 
+	$(CC) $(CFLAGS) $< -o $@ -lm -lfftw3
+
+%.o: %.c %.h
+	$(CC) $(CFLAGS) -c $<

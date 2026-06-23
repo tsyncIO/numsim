@@ -1,0 +1,18 @@
+CC=gcc --std=c99 #which compiler? It is C code -> gcc
+CFLAGS=-O2  #compilation options (e.g.,level of optimization)
+
+.PHONY: all #which "operations" we want to do: produce the targets in all
+
+all: planets # list of targets to produce
+
+planets: planets.c
+	$(CC) $(CFLAGS) $< -o $@ -lm
+
+#for this target, list the prerequisites (the files that I need to produce it)
+  # then the command that produces it
+
+#meaning of the symbols 
+# $< : first prerequisite
+# $@ : the target
+# -lm : link the libraries
+

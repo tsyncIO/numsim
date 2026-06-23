@@ -1,0 +1,17 @@
+CC=gcc --std=c99
+CFLAGS=-O2
+
+.PHONY: all
+
+all: laplace_sparse
+
+laplace: laplace.c
+	$(CC) $(CFLAGS) $< -o $@ -I/opt/homebrew/Cellar/gsl/2.8/include -L/opt/homebrew/Cellar/gsl/2.8/lib -lgsl -lgslcblas -lm
+	#$(CC) $(CFLAGS) $< -o $@ -I/opt/homebrew/include -L/opt/homebrew/lib -lm -lgsl -lblas
+	#$(CC) $(CFLAGS) $< -o $@ -I/usr/local/include -L/usr/local/lib -lgsl -lblas -lm
+	#$(CC) $(CFLAGS) $< -o $@ -lm -lgsl -lblas
+
+laplace_sparse: laplace_sparse.c
+	$(CC) $(CFLAGS) $< -o $@ -lm -lgsl -lblas 
+
+#gcc -I/opt/homebrew/Cellar/gsl/2.8/include  -L/opt/homebrew/Cellar/gsl/2.8/lib laplace.c -lgsl -lgslcblas -lm -o laplace

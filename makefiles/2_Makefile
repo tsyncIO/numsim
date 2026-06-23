@@ -1,0 +1,15 @@
+CC=gcc --std=c99
+CFLAGS=-O2
+
+.PHONY: all
+
+all: planets planets_box balls
+
+planets: planets.c
+	$(CC) $(CFLAGS) $< -o $@ -lm
+
+planets_box: planets_box.c
+	$(CC) $(CFLAGS) $< -o $@ -lm
+
+balls: balls.c
+	$(CC) $(CFLAGS) $< -o $@ -lm

@@ -1,0 +1,11 @@
+CC=gcc --std=c99
+CFLAGS=-O2
+
+.PHONY: all
+
+all: solenoid
+
+solenoid: solenoid.c
+	$(CC) $(CFLAGS) -Xpreprocessor -fopenmp $< -o $@ -lm -lomp
+
+

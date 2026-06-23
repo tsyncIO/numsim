@@ -1,0 +1,24 @@
+#g++ -O3 -o leap_frog leap_frog.cpp #the basic compiling command
+#let's generalise a little bit
+
+CC=g++ #for cpp. for c code, gcc
+CFLAGS=-O3 #or -O2. compiling option <-> optimization
+
+.PHONY: all
+#a way to say: make what is in "phony", even if it is not a file (like all, install,etc.)
+#this simple Makefile would work also without this instruction
+
+all: leap_frog
+#here we can list all targets (so, the compiled files that we want to produce)
+
+pendulum: leap_frog.cpp
+	$(CC) $(CFLAGS) -o $@ -lm $<
+
+#for each target, we list the dependencies, so the files that are needed to produce it
+#and then the instructions
+
+#the meaning of the symbols:
+#$@: target
+#$<: first prerequisite
+#-lm : link external library
+

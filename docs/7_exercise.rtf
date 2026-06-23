@@ -1,0 +1,26 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2870
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww18660\viewh7980\viewkind0
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 1. Reuse your Gauss-Seidel (or successive overrelaxation) code to calculate the magnetic field of a\
+solenoid.\
+\'95 Use cylindrical coordinate and exploit that all \uc0\u981  derivatives are zero.\
+\'95 Find the vector Laplacian in cylindrical coordinates. Argue that with the symmetry in\
+the previous point only the \uc0\u966  direction is needed, and for that you find the equation (with\
+\\mu = 1)\
+\
+\\Delta A_\uc0\u981  \u8722  A_\u981 /r^2 = j_\u981   (50)\
+\
+You are solving this in the 2D space, A_phi(z, r)=?.\
+\'95 Check now the curl formula in cylindrical coordinates. With A\uc0\u981  being non-zero and having\
+no \uc0\u981  derivatives, you find\
+Br = \uc0\u8722  \u8706 A_\u981 /\u8706 z (51)\
+Bz = 1/r \uc0\u8706 (rA_\u981 )/\u8706 r (52) \
+\
+Show that the latter equation forces A_\uc0\u981  to be zero if r = 0.\
+\'95 Use the boundary condition: A\uc0\u981  = 0 at r = 0 and also at all other sides of the r \u8722  z space\
+and solve Eq. (50) with an iterative method.\
+2. Compute Br and Bz in the plane and visualize.}

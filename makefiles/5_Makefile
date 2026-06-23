@@ -1,0 +1,10 @@
+CC=gcc --std=c99
+CFLAGS=-O2   
+
+.PHONY: all
+
+all: scalar 
+
+scalar: scalar.c
+	$(CC) $(CFLAGS) $< -o $@ -lm 
+

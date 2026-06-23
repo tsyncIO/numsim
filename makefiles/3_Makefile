@@ -1,0 +1,16 @@
+CC=gcc --std=c99
+CFLAGS=-O2
+
+.PHONY: all
+
+all: test_fft test_fftw3
+
+test_fft: test_fft.c rfft.o rfft.h
+	$(CC) $(CFLAGS) $< rfft.o -o $@ -lm 
+
+test_fftw3: test_fftw3.c 
+	$(CC) $(CFLAGS) $<  -o $@  -lfftw3 -lm  
+
+
+%.o: %.c %.h
+	$(CC) $(CFLAGS) -c $<
